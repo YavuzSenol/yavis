@@ -16,7 +16,7 @@ The user is technically literate but **not a programmer**. Explanations and inst
 - **Backend:** Supabase project `afbyqrwqnccgudpqxziv` (EU). RLS is ON for every table, so all DB access requires an authenticated session — the app logs in via Supabase Auth, and scripts must obtain a token before reading/writing.
 - **CV extraction:** Anthropic API, model `claude-haiku-4-5-20251001`. Two code paths share the same extraction logic:
   - `Python Lebensläufe/cv_auslesen.py` — local batch script for new candidates (PDF → Claude → Supabase).
-  - Supabase Edge Function `cv-auslesen` (code in `cv_auslesen_edge.ts`, referenced by the "📄 CV einlesen" button in the app). Check `UEBERGABE_YAVIS.md` §5 for deploy status.
+  - Supabase Edge Function `cv-auslesen` (code in `edge-functions/cv_auslesen_edge.ts`; all Edge-Function sources are in `edge-functions/`, SQL in `sql/`, referenced by the "📄 CV einlesen" button in the app). Check `UEBERGABE_YAVIS.md` §5 for deploy status.
 - **File storage:** Supabase Storage bucket `dokumente` (private). CVs and candidate photos live under `kandidat/<id>/...`; access via signed URLs (`createSignedUrl`).
 
 ### CV-extraction field rules (shared by both code paths)
