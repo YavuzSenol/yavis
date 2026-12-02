@@ -57,3 +57,6 @@ Email_Vorlagen_tmp.docx
 
 # KONSISTENZ.md ist seit 20.07.2026 BEWUSST im Repo (reines Gestaltungs-Regelwerk, keine
 # Personen- oder Zugangsdaten) — damit es sich zwischen Buero- und Heim-PC selbst abgleicht.
+
+# Lokales Archiv (Aufraeumen 02.12.2026): alte Ordnerstruktur, Altlasten; enthaelt Zugangs-/Personendaten-Kopien, NIE committen
+/_archiv/
