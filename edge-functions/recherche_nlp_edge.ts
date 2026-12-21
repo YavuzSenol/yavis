@@ -87,6 +87,11 @@ function json(obj: unknown, status = 200) {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  // Nur angemeldete Nutzer: der oeffentliche Schluessel aus der App reicht NICHT (verify_jwt laesst ihn durch).
+  const wer = await fetch(Deno.env.get("SUPABASE_URL") + "/auth/v1/user", {
+    headers: { apikey: Deno.env.get("SUPABASE_ANON_KEY")!, Authorization: req.headers.get("Authorization") || "" },
+  });
+  if (!wer.ok) return json({ ok: false, error: "Bitte neu anmelden." }, 401);
   try {
     const { text } = await req.json().catch(() => ({}));
     if (!text || !String(text).trim()) {
