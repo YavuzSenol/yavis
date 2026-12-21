@@ -2,7 +2,7 @@
 //  Supabase Edge Function: recherche-nlp
 //  Nimmt eine natürlichsprachliche Suchanfrage und gibt
 //  strukturierte Filterparameter als JSON zurück.
-//  verify_jwt: OFF (App-intern, kein öffentlicher Zugriff)
+//  verify_jwt: ON (seit 21.12.2026: nur mit Anmeldung aufrufbar)
 // ============================================================
 
 const CORS = {
