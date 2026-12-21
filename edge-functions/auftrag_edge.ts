@@ -23,6 +23,11 @@ const ERFAHRUNG = ["Berufseinsteiger","1–3 Jahre","3–5 Jahre","5–10 Jahre"
 
 serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  // Nur angemeldete Nutzer: der oeffentliche Schluessel aus der App reicht NICHT (verify_jwt laesst ihn durch).
+  const wer = await fetch(Deno.env.get("SUPABASE_URL") + "/auth/v1/user", {
+    headers: { apikey: Deno.env.get("SUPABASE_ANON_KEY")!, Authorization: req.headers.get("Authorization") || "" },
+  });
+  if (!wer.ok) return new Response(JSON.stringify({ ok: false, error: "Bitte neu anmelden." }), { status: 401, headers: { ...CORS, "Content-Type": "application/json" } });
   try {
     const anthropicKey = Deno.env.get("ANTHROPIC_API_KEY");
     if (!anthropicKey) return new Response(JSON.stringify({ ok: false, error: "ANTHROPIC_API_KEY nicht gesetzt." }), { status: 500, headers: J });
