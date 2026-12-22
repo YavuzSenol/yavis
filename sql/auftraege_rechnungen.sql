@@ -74,3 +74,5 @@ drop policy if exists re_pdf_kein_loeschen on storage.objects;
 create policy re_pdf_kein_loeschen on storage.objects as restrictive for delete to authenticated using (bucket_id <> 'dokumente' or name not like 'rechnungen/%');
 drop policy if exists re_pdf_kein_aendern on storage.objects;
 create policy re_pdf_kein_aendern on storage.objects as restrictive for update to authenticated using (bucket_id <> 'dokumente' or name not like 'rechnungen/%');
+
+alter table public.auftraege add column if not exists gesucht text, add column if not exists rate2_wann text, add column if not exists profil_fehlt boolean not null default true;
